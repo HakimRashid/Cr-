@@ -5,15 +5,19 @@ import PageLayouts from "./Layouts/PageLayouts/PageLayouts";
 import "./index.css";
 import Onboardingpage from "./pages/Onboardingpage/Onboardingpage";
 import Profilepage from "./pages/Profilepage/Profilepage";
+import Searchpage from "./pages/Searchpage/Searchpage";
+import Crewpage from "./pages/Crewpage/Crewpage";
 
 function App() {
   return (
     <PageLayouts>
       <Routes>
-        <Route path="/" element={<Homepage />} />
-        <Route path="/auth" element={<Authpage />} />
+        <Route path="/" element={<Authpage />} />
+        <Route path="/homepage" element={<Homepage />} />
         <Route path="/onboarding" element={<Onboardingpage />} />
+        <Route path="/search" element={<Searchpage />} />
         <Route path="/:username" element={<Profilepage />} />
+        <Route path="/:crewid" element={<Crewpage />} />
       </Routes>
     </PageLayouts>
   );

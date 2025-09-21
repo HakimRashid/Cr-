@@ -20,11 +20,12 @@ const Sidebar: React.FC = () => {
     {
       icon: <SlList  size ={25} fill='black'/>,
       text: "Home", 
-      link: "/",
+      link: "/homepage",
     },
     {
       icon: <SearchLogo />,
       text: "Search",
+      link: "/search" 
     },
     {
       icon: <SlEnvolope fill='black' size={25} />,
@@ -49,7 +50,7 @@ const Sidebar: React.FC = () => {
 
   return (
     <Box height={"100vh"} borderRight={"1px solid"} borderColor={"whiteAlpha.300"} py={8} position={"sticky"} top={0} bgColor={"#F7F7F7"} boxShadow={"md"} borderRadius={"5%"}>
-      <Flex direction="column" h="full" justifyContent="space-between" alignItems="flex-start" borderColor={"orange"} borderWidth={5}> {/* Main container changed to Flex */}
+      <Flex direction="column" h="full" justifyContent="space-between" alignItems="flex-start"> {/* Main container changed to Flex */}
         {/* Top Section (Logo and main links) */}
         <VStack align="stretch" w="full"> 
           {/* Logo Section */}

@@ -12,10 +12,10 @@ interface FeedPostProps {
 
 const FeedPost: React.FC<FeedPostProps> = ({ vid, username, avatar }) => {
   return (
-    <Box borderColor={"whiteAlpha.300"} borderWidth={1} p={5} borderRadius={50} bgColor={"#cfceceff"} boxShadow={"md"}>
-      <PostHeader username={username} avatar={avatar}/>
+    <Box borderColor={"whiteAlpha.300"} borderWidth={1} p={5} borderRadius={50} bgColor={"#cfceceff"} boxShadow={"md"} maxH={"90cqh"}>
+      <PostHeader username={username} avatar={avatar} cruPost={false}/>
         <Box my={2} borderRadius={4} overflow={"hidden"}>
-          <AspectRatio ratio={9/16} maxW="100%">
+          <AspectRatio ratio={9/16} maxW="100%" maxH={"50vh"}>
             <AutoplayVideo url={vid}/>
           </AspectRatio>
         </Box>

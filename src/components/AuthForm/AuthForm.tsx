@@ -1,13 +1,4 @@
-import {
-  Box,
-  Button,
-  Input,
-  VStack,
-  Flex,
-  Text,
-  ButtonGroup,
-  Image,
-} from "@chakra-ui/react";
+import { Box, Button, Input, VStack, Flex, Text, ButtonGroup, Image } from "@chakra-ui/react";
 import { useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { signInEmail } from "../../../backend/signIn.tsx";
@@ -21,6 +12,7 @@ type Inputs = {
   password: string;
   confirmPassword?: string;
 };
+
 const AuthForm = () => {
   const [isLogin, setIsLogin] = useState<boolean>(false);
   const [inputs, setInputs] = useState<Inputs>({
@@ -73,7 +65,7 @@ const AuthForm = () => {
     }
     setMissMatchError(false);
     const isUser = await checkIfUserExist();
-    isLogin && isUser ? navigate("/") : navigate("/onboarding");
+    isLogin && isUser ? navigate("/homepage") : navigate("/onboarding");
   };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {

@@ -1,7 +1,8 @@
 import { Avatar, Box, Button, Flex, Text, VStack } from '@chakra-ui/react'
-import React from 'react'
+import React, { useState } from 'react'
 import ExpandableText from '../FeedPosts/ExpandableText';
 import { AiFillEdit, AiOutlineUserAdd, AiOutlineUserDelete } from 'react-icons/ai';
+import { GoCheck } from 'react-icons/go';
 
 interface ProfileBarProps {
     username: string;
@@ -15,6 +16,7 @@ interface ProfileBarProps {
 
 const ProfileBar: React.FC<ProfileBarProps> = ({username, avatarUrl, bio, followers, cru, isOwner = true, isFollowing}) => {
 
+  const [isEdit, setEdit] = useState<boolean>(false);
   const formatNumber = (num: number): string => {
     if (num >= 1_000_000) {
       return (num / 1_000_000).toFixed(1).replace(/\.0$/, '') + 'M';
@@ -41,7 +43,17 @@ const ProfileBar: React.FC<ProfileBarProps> = ({username, avatarUrl, bio, follow
             <ExpandableText color={'gray.500'} fontSize={'sm'} lines={1}>{bio}</ExpandableText>
         </VStack>
         <Box ml={'auto'} color={'blue.500'} fontSize={'sm'}>
-          {isOwner ? (<Button color={"blue.400"} variant={"ghost"} borderWidth={2} colorPalette={"blue"}>Edit Profile<AiFillEdit/></Button>) : (isFollowing ? (<Button color={"blue.400"} variant={"ghost"} borderWidth={2} colorPalette={"red"}><AiOutlineUserAdd />Follow</Button>) : (<Button color={"red.400"} variant={"ghost"} borderWidth={2} colorPalette={"blue"}><AiOutlineUserDelete />Unfollow</Button>))}
+          {isOwner ? (
+            <Button onClick={() => setEdit(!isEdit)} color={isEdit ? "green.400" : "blue.400"} variant={"ghost"} borderWidth={2} colorPalette={isEdit ? "green" : "blue"}>
+              {isEdit ? "Save" : "Edit Profile"}
+              {isEdit ? <GoCheck /> : <AiFillEdit />}
+            </Button>
+            ) : (
+            <Button color={isFollowing ? "blue.400" : "red.400"} variant={"ghost"} borderWidth={2} colorPalette={"red"}>
+              {isFollowing ? <AiOutlineUserAdd /> : <AiOutlineUserDelete />}
+              {isFollowing ? "Follow" : "Unfollow"}
+            </Button>
+          )}
         </Box>
     </Flex>
   )
